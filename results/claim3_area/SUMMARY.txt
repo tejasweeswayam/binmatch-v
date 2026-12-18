@@ -1,0 +1,19 @@
+CLAIM 3 — Area (Yosys 0.33, generic gate mapping)
+Regenerated on current test-passing RTL (FSM fix: issue_ready_o = state==IDLE).
+Flow: read_verilog hd256_core, hd_knn_core, cvxif_hd256_coprocessor;
+      hierarchy -top cvxif_hd256_coprocessor; proc; opt; techmap; opt; stat.
+Package hd256_instr_pkg.sv is CVXIF decode metadata (host-side), not datapath — excluded.
+
+Top module: cvxif_hd256_coprocessor (flattened hierarchy incl. hd256_core, hd_knn_core)
+  Number of cells:        1424
+    $_XOR_   499
+    $_AND_   479
+    $_OR_    192
+    $_MUX_   125
+    $_DFFE_  87  (45 PN0P + 42 PP)
+    $_NOT_   42
+  Memories / memory bits: 0   -> 0 BRAM
+  Multiplier/DSP cells:   0   -> 0 DSP
+
+Note: old May report showed 1425 cells (pre-FSM-fix RTL). Current = 1424 on
+correct RTL. Cite 1424 as the honest figure for the test-passing design.

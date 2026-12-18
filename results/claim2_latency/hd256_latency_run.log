@@ -1,0 +1,4 @@
+result_data_o = 64 (expected 64)
+issue accepted at cycle 0
+result valid at cycle  2
+HD256 ISSUE->RESULT LATENCY = 2 cycles

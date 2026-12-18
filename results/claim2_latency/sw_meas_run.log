@@ -1,0 +1,9 @@
+This emulator compiled with JTAG Remote Bitbang client. To enable, use +jtag_rbb_enable=1.
+Listening on port 41661
+/home/tejaswee_swayam/project/riscv_tests/sw_meas.elf *** SUCCESS *** (tohost = 0) after 35843 cycles
+*** [rvf_tracer] INFO: Loading binary : 
+*** [rvf_tracer] INFO: tohost_addr: 0000000000000000
+*** [rvf_tracer] WARNING: No valid address of 'tohost' (tohost == 0x0000000000000000), termination possible only by timeout or Ctrl-C!
+
+CPU time used: 21267.81 ms
+Wall clock time passed: 21357.57 ms

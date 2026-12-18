@@ -1,0 +1,19 @@
+hd_knn ON CVA6 — VERIFIED WORKING (this session, fresh run on fixed RTL)
+
+Test: knn_e2e.c — dist(0xFFFF..FF, 0)=64, initial state best=second=0xFFFF.
+Instruction word: 0x70f5150b  (.insn r4 0x0B, 0x1, 0x0 — opcode 0x0B, funct3 0x1, R4-type/3 source regs)
+Result: OUT[0] = 0x0040FFFF  (best=0x40=64, second=0xFFFF unchanged)  *** SUCCESS ***
+
+CONFIRMS:
+  - hd_knn R4-type (3-operand) encoding decodes & routes on CVA6.
+  - CVA6 CVXIF register interface delivers rs3 (register_rs3_i) — first path to use it.
+  - Threaded-state model: result_data_o carries knn_state_out (updated 32-bit best/second),
+    NOT the distance. Distance computed internally, consumed for top-2 update, not returned.
+  - Today's FSM fix generalizes to the 3-operand path (only hd256/2-operand was tested before).
+
+USAGE MODEL: call hd_knn in a loop, threading returned state into rs3 each call;
+after scanning all train descriptors, rs3 holds packed {best, second} for the ratio test.
+
+CAVEAT: top-2 tracking is at 64-bit CHUNK granularity (hd_knn_core takes one chunk pair).
+A 256-bit descriptor still needs the distance accumulated across 4 chunks; the per-chunk
+state-threading does NOT directly give 256-bit-descriptor best/second. See architecture note.

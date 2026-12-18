@@ -1,0 +1,682 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `synth_area.ys' --
+
+1. Executing Verilog-2005 frontend: hdl/hd256_core.sv
+Parsing SystemVerilog input from `hdl/hd256_core.sv' to AST representation.
+Generating RTLIL representation for module `\hd256_core'.
+Warning: Replacing memory \s5 with list of registers. See hdl/hd256_core.sv:41
+Warning: Replacing memory \s4 with list of registers. See hdl/hd256_core.sv:36
+Warning: Replacing memory \s3 with list of registers. See hdl/hd256_core.sv:31
+Warning: Replacing memory \s2 with list of registers. See hdl/hd256_core.sv:26
+Warning: Replacing memory \s1 with list of registers. See hdl/hd256_core.sv:21
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: hdl/hd_knn_core.sv
+Parsing SystemVerilog input from `hdl/hd_knn_core.sv' to AST representation.
+Generating RTLIL representation for module `\hd_knn_core'.
+Warning: Replacing memory \s5 with list of registers. See hdl/hd_knn_core.sv:38
+Warning: Replacing memory \s4 with list of registers. See hdl/hd_knn_core.sv:35
+Warning: Replacing memory \s3 with list of registers. See hdl/hd_knn_core.sv:32
+Warning: Replacing memory \s2 with list of registers. See hdl/hd_knn_core.sv:29
+Warning: Replacing memory \s1 with list of registers. See hdl/hd_knn_core.sv:26
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: hdl/cvxif_hd256_coprocessor.sv
+Parsing SystemVerilog input from `hdl/cvxif_hd256_coprocessor.sv' to AST representation.
+Generating RTLIL representation for module `\cvxif_hd256_coprocessor'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \cvxif_hd256_coprocessor
+Used module:     \hd_knn_core
+Used module:     \hd256_core
+
+4.2. Analyzing design hierarchy..
+Top module:  \cvxif_hd256_coprocessor
+Used module:     \hd_knn_core
+Used module:     \hd256_core
+Removed 0 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$hdl/cvxif_hd256_coprocessor.sv:96$145 in module cvxif_hd256_coprocessor.
+Marked 2 switch rules as full_case in process $proc$hdl/hd_knn_core.sv:0$68 in module hd_knn_core.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 126 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+     1/10: $0\held_we[0:0]
+     2/10: $0\held_id[2:0]
+     3/10: $0\held_rd[4:0]
+     4/10: $0\held_result[63:0]
+     5/10: $0\state[1:0]
+     6/10: $0\result_we_o[0:0]
+     7/10: $0\result_rd_o[4:0]
+     8/10: $0\result_data_o[63:0]
+     9/10: $0\result_id_o[2:0]
+    10/10: $0\result_valid_o[0:0]
+Creating decoders for process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+Creating decoders for process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$68'.
+     1/4: $2\second_out[15:0]
+     2/4: $2\best_out[15:0]
+     3/4: $1\second_out[15:0]
+     4/4: $1\best_out[15:0]
+Creating decoders for process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hd_knn_core.\s1[0]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[1]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[2]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[3]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[4]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[5]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[6]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[7]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[8]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[9]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[10]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[11]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[12]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[13]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[14]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[15]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[16]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[17]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[18]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[19]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[20]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[21]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[22]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[23]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[24]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[25]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[26]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[27]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[28]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[29]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[30]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s1[31]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[0]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[1]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[2]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[3]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[4]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[5]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[6]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[7]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[8]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[9]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[10]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[11]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[12]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[13]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[14]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s2[15]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[0]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[1]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[2]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[3]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[4]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[5]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[6]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s3[7]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s4[0]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s4[1]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s4[2]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s4[3]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s5[0]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\s5[1]' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+No latch inferred for signal `\hd_knn_core.\best_out' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$68'.
+No latch inferred for signal `\hd_knn_core.\second_out' from process `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$68'.
+No latch inferred for signal `\hd256_core.\s1[0]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[1]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[2]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[3]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[4]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[5]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[6]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[7]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[8]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[9]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[10]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[11]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[12]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[13]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[14]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[15]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[16]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[17]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[18]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[19]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[20]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[21]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[22]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[23]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[24]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[25]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[26]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[27]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[28]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[29]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[30]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s1[31]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[0]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[1]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[2]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[3]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[4]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[5]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[6]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[7]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[8]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[9]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[10]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[11]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[12]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[13]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[14]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s2[15]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[0]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[1]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[2]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[3]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[4]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[5]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[6]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s3[7]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s4[0]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s4[1]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s4[2]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s4[3]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s5[0]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+No latch inferred for signal `\hd256_core.\s5[1]' from process `\hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cvxif_hd256_coprocessor.\result_valid_o' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$262' with positive edge clock and negative level reset.
+Creating register for signal `\cvxif_hd256_coprocessor.\result_id_o' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $dff cell `$procdff$265' with positive edge clock.
+Creating register for signal `\cvxif_hd256_coprocessor.\result_data_o' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $dff cell `$procdff$268' with positive edge clock.
+Creating register for signal `\cvxif_hd256_coprocessor.\result_rd_o' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $dff cell `$procdff$271' with positive edge clock.
+Creating register for signal `\cvxif_hd256_coprocessor.\result_we_o' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $dff cell `$procdff$274' with positive edge clock.
+Creating register for signal `\cvxif_hd256_coprocessor.\state' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$275' with positive edge clock and negative level reset.
+Creating register for signal `\cvxif_hd256_coprocessor.\held_result' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$276' with positive edge clock and negative level reset.
+Creating register for signal `\cvxif_hd256_coprocessor.\held_rd' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$277' with positive edge clock and negative level reset.
+Creating register for signal `\cvxif_hd256_coprocessor.\held_id' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$278' with positive edge clock and negative level reset.
+Creating register for signal `\cvxif_hd256_coprocessor.\held_we' using process `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+  created $adff cell `$procdff$279' with positive edge clock and negative level reset.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+Removing empty process `cvxif_hd256_coprocessor.$proc$hdl/cvxif_hd256_coprocessor.sv:96$145'.
+Removing empty process `hd_knn_core.$proc$hdl/hd_knn_core.sv:0$71'.
+Found and cleaned up 2 empty switches in `\hd_knn_core.$proc$hdl/hd_knn_core.sv:0$68'.
+Removing empty process `hd_knn_core.$proc$hdl/hd_knn_core.sv:0$68'.
+Removing empty process `hd256_core.$proc$hdl/hd256_core.sv:0$3'.
+Cleaned up 9 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+<suppressed ~8 debug messages>
+Optimizing module hd_knn_core.
+Optimizing module hd256_core.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+Optimizing module hd_knn_core.
+Optimizing module hd256_core.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+<suppressed ~42 debug messages>
+Finding identical cells in module `\hd_knn_core'.
+Finding identical cells in module `\hd256_core'.
+Removed a total of 14 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cvxif_hd256_coprocessor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hd_knn_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$254.
+    dead port 1/2 on $mux $procmux$249.
+Running muxtree optimizer on module \hd256_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 2 multiplexer ports.
+<suppressed ~13 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cvxif_hd256_coprocessor.
+  Optimizing cells in module \hd_knn_core.
+  Optimizing cells in module \hd256_core.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+Finding identical cells in module `\hd_knn_core'.
+Finding identical cells in module `\hd256_core'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$262 ($adff) from module cvxif_hd256_coprocessor (D = $procmux$236_Y, Q = \result_valid_o).
+Adding EN signal on $procdff$265 ($dff) from module cvxif_hd256_coprocessor (D = \held_id, Q = \result_id_o).
+Adding EN signal on $procdff$268 ($dff) from module cvxif_hd256_coprocessor (D = \held_result, Q = \result_data_o).
+Adding EN signal on $procdff$271 ($dff) from module cvxif_hd256_coprocessor (D = \held_rd, Q = \result_rd_o).
+Adding EN signal on $procdff$274 ($dff) from module cvxif_hd256_coprocessor (D = \held_we, Q = \result_we_o).
+Adding EN signal on $procdff$275 ($adff) from module cvxif_hd256_coprocessor (D = $procmux$186_Y, Q = \state).
+Adding EN signal on $procdff$276 ($adff) from module cvxif_hd256_coprocessor (D = $procmux$177_Y, Q = \held_result).
+Adding EN signal on $procdff$277 ($adff) from module cvxif_hd256_coprocessor (D = \issue_instr_i [11:7], Q = \held_rd).
+Adding EN signal on $procdff$278 ($adff) from module cvxif_hd256_coprocessor (D = \register_id_i, Q = \held_id).
+Adding EN signal on $procdff$279 ($adff) from module cvxif_hd256_coprocessor (D = 1'1, Q = \held_we).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cvxif_hd256_coprocessor..
+Finding unused cells or wires in module \hd_knn_core..
+Finding unused cells or wires in module \hd256_core..
+Removed 25 unused cells and 342 unused wires.
+<suppressed ~28 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+<suppressed ~2 debug messages>
+Optimizing module hd256_core.
+Optimizing module hd_knn_core.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cvxif_hd256_coprocessor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hd256_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd_knn_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cvxif_hd256_coprocessor.
+  Optimizing cells in module \hd256_core.
+  Optimizing cells in module \hd_knn_core.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\hd256_core'.
+Finding identical cells in module `\hd_knn_core'.
+Removed a total of 10 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cvxif_hd256_coprocessor..
+Finding unused cells or wires in module \hd256_core..
+Finding unused cells or wires in module \hd_knn_core..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+Optimizing module hd256_core.
+Optimizing module hd_knn_core.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cvxif_hd256_coprocessor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hd256_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd_knn_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cvxif_hd256_coprocessor.
+  Optimizing cells in module \hd256_core.
+  Optimizing cells in module \hd_knn_core.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+Finding identical cells in module `\hd256_core'.
+Finding identical cells in module `\hd_knn_core'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cvxif_hd256_coprocessor..
+Finding unused cells or wires in module \hd256_core..
+Finding unused cells or wires in module \hd_knn_core..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+Optimizing module hd256_core.
+Optimizing module hd_knn_core.
+
+6.23. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_or.
+No more expansions possible.
+<suppressed ~3438 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+<suppressed ~34 debug messages>
+Optimizing module hd256_core.
+<suppressed ~843 debug messages>
+Optimizing module hd_knn_core.
+<suppressed ~983 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+<suppressed ~414 debug messages>
+Finding identical cells in module `\hd256_core'.
+Finding identical cells in module `\hd_knn_core'.
+<suppressed ~87 debug messages>
+Removed a total of 167 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cvxif_hd256_coprocessor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd256_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd_knn_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cvxif_hd256_coprocessor.
+  Optimizing cells in module \hd256_core.
+  Optimizing cells in module \hd_knn_core.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+Finding identical cells in module `\hd256_core'.
+Finding identical cells in module `\hd_knn_core'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cvxif_hd256_coprocessor..
+Finding unused cells or wires in module \hd256_core..
+Finding unused cells or wires in module \hd_knn_core..
+Removed 318 unused cells and 4103 unused wires.
+<suppressed ~321 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+Optimizing module hd256_core.
+Optimizing module hd_knn_core.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cvxif_hd256_coprocessor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd256_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hd_knn_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cvxif_hd256_coprocessor.
+  Optimizing cells in module \hd256_core.
+  Optimizing cells in module \hd_knn_core.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cvxif_hd256_coprocessor'.
+Finding identical cells in module `\hd256_core'.
+Finding identical cells in module `\hd_knn_core'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cvxif_hd256_coprocessor..
+Finding unused cells or wires in module \hd256_core..
+Finding unused cells or wires in module \hd_knn_core..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cvxif_hd256_coprocessor.
+Optimizing module hd256_core.
+Optimizing module hd_knn_core.
+
+8.16. Finished OPT passes. (There is nothing left to do.)
+
+9. Printing statistics.
+
+=== cvxif_hd256_coprocessor ===
+
+   Number of wires:                 89
+   Number of wire bits:            658
+   Number of public wires:          34
+   Number of public wire bits:     450
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                231
+     $_AND_                         19
+     $_DFFE_PN0P_                   45
+     $_DFFE_PP_                     42
+     $_MUX_                         77
+     $_NOT_                         15
+     $_OR_                          28
+     $_XOR_                          3
+     hd256_core                      1
+     hd_knn_core                     1
+
+=== hd256_core ===
+
+   Number of wires:                241
+   Number of wire bits:            820
+   Number of public wires:          67
+   Number of public wire bits:     382
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                499
+     $_AND_                        193
+     $_OR_                          65
+     $_XOR_                        241
+
+=== hd_knn_core ===
+
+   Number of wires:                320
+   Number of wire bits:           1169
+   Number of public wires:          74
+   Number of public wire bits:     517
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                696
+     $_AND_                        267
+     $_MUX_                         48
+     $_NOT_                         27
+     $_OR_                          99
+     $_XOR_                        255
+
+=== design hierarchy ===
+
+   cvxif_hd256_coprocessor           1
+     hd256_core                      1
+     hd_knn_core                     1
+
+   Number of wires:                650
+   Number of wire bits:           2647
+   Number of public wires:         175
+   Number of public wire bits:    1349
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1424
+     $_AND_                        479
+     $_DFFE_PN0P_                   45
+     $_DFFE_PP_                     42
+     $_MUX_                        125
+     $_NOT_                         42
+     $_OR_                         192
+     $_XOR_                        499
+
+Warnings: 10 unique messages, 10 total
+End of script. Logfile hash: 095eea13c9, CPU: user 0.75s system 0.07s, MEM: 40.13 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 1x techmap (0 sec), 24% 22x opt_expr (0 sec), ...

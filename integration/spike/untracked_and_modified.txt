@@ -1,0 +1,7 @@
+ M customext/customext.mk.in
+ M fesvr/elfloader.cc
+?? customext/customext.mk.in.bak
+?? customext/hd_extension.cc
+?? riscv/hd_extension.cc
+?? riscv/insns/hd256.h
+?? riscv/insns/hd_knn.h

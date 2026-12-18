@@ -1,0 +1,17 @@
+CLAIM 1 — Functional correctness (Verilator 5.008, unit-level, HW datapath vs SW reference)
+Regenerated on current test-passing RTL.
+
+hd256_core (testbench/hd256_tb.cpp):
+  TEST 1  identical inputs      -> dist 0   PASS
+  TEST 2  all-different         -> dist 64  PASS
+  TEST 3  alternating           -> dist 64  PASS
+  TEST 4-1003  1000 random vectors vs sw_hamming64, srand(42) deterministic
+  RESULT: PASSED 1003 / FAILED 0  — ALL TESTS PASSED
+
+hd_knn_core (testbench/hd_knn_tb.cpp):
+  hd_knn distance + best/second tracking + Lowe ratio vs software reference
+  RESULT: ALL TESTS PASSED — hd_knn matches software
+
+Build (both): verilator --cc --exe --build -I./hdl ./hdl/<core>.sv ./testbench/<tb>.cpp --top-module <core>
+Scope: unit-level correctness of the Hamming datapath vs software reference.
+CVA6-integration correctness is Claim 4 (separate, more limited).

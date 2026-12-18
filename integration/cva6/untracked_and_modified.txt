@@ -1,0 +1,19 @@
+ M core/Flist.cva6
+ M core/include/config_pkg.sv
+ M core/include/cv64a6_imafdc_sv39_config_pkg.sv
+ M corev_apu/src/ariane.sv
+ M corev_apu/tb/dpi/elfloader.cc
+ M verif/core-v-verif
+ M verif/sim/cva6.py
+?? core/Flist.cva6.backup
+?? core/cvxif_example/cvxif_hd256_coprocessor.sv
+?? core/cvxif_example/cvxif_hd256_coprocessor.sv.bak_1780562151
+?? core/cvxif_example/hd256_core.sv
+?? core/cvxif_example/hd_knn_core.sv
+?? core/include/config_pkg.sv.backup
+?? core/include/cv64a6_imafdc_sv39_config_pkg.sv.backup
+?? corev_apu/src/ariane.sv.backup
+?? corev_apu/tb/dpi/elfloader.cc.backup
+?? encaps.traces
+?? iti.traces
+?? venv/

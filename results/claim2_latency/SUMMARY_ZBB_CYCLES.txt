@@ -1,0 +1,18 @@
+CLAIM 2 (HONEST / FINAL) — same-harness cycle comparison on CVA6
+hd_measure_cpop.c, N=1000, -O2, -march=rv64imafdc_zbb, Variane_testharness (mcycle).
+
+  overhead (csrr)      = 2 cycles       (OUT[0])
+  cpop software        = 9016 cyc/1000  = 9.0 cyc/op   (OUT[1])
+  hd256 hardware       = 9012 cyc/1000  = 9.0 cyc/op   (OUT[2])
+  results OUT[4]=OUT[5]=0x40=64 (correct)
+
+  CYCLE SPEEDUP vs Zbb cpop = 9016/9012 = ~1.0x  (TIE / parity)
+
+Cross-check (instruction count, Spike, same descriptors, -O2):
+  hd256 vs cpop = 1.27x fewer instructions, but cycles are equal:
+  CVA6 pipeline already hides the extra cpop instruction.
+
+HONEST CONCLUSION: at the cycle level hd256 is competitive with, not faster
+than, platform-best (Zbb) software. The contribution is CPU OFFLOAD and the
+standardized CVXIF integration, NOT per-op acceleration. Do NOT claim a cycle
+speedup vs cpop. The earlier ~42x used non-Zbb / -O1 software.

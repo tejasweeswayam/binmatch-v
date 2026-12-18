@@ -1,0 +1,9 @@
+read_verilog -sv hdl/hd256_core.sv;
+read_verilog -sv hdl/hd_knn_core.sv;
+read_verilog -sv hdl/cvxif_hd256_coprocessor.sv;
+hierarchy -top cvxif_hd256_coprocessor;
+proc;
+opt;
+techmap;
+opt;
+stat;

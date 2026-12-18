@@ -1,0 +1,18 @@
+CLAIM 5 (HONEST / Zbb-aware) — Matching-stage instruction count
+Spike minstret, TUM fr1/desk frames 1&16, NQ=NT=500, ALL compiled -O2.
+Same matcher loop + ratio test; only the 64-bit Hamming primitive differs.
+
+  variant            instructions     matches
+  SWAR (software)     5,013,504        59
+  Zbb cpop (software) 4,765,440        59
+  hd256 (hardware)    3,765,440        59
+
+Reductions (hardware vs software):
+  vs SWAR       = 5013504 / 3765440 = 1.33x
+  vs Zbb cpop   = 4765440 / 3765440 = 1.27x   <-- PRIMARY (fairest baseline)
+
+Correctness gate: all three = 59 matches (identical). [PASS]
+
+NOTE: supersedes the earlier 4.185x figure, which used -O1 SWAR software with
+no Zbb. At -O2 with cpop available, the honest reduction is ~1.27x. CVA6
+implements Zbb and executes cpop natively (verified). Report 1.27x vs cpop.

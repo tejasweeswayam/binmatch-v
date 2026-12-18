@@ -1,0 +1,24 @@
+diff --git a/customext/customext.mk.in b/customext/customext.mk.in
+index a14e771c..c7b79ddd 100644
+--- a/customext/customext.mk.in
++++ b/customext/customext.mk.in
+@@ -5,6 +5,7 @@ customext_subproject_deps = \
+ 	softfloat \
+ 
+ customext_srcs = \
++	hd_extension.cc \
+ 	dummy_rocc.cc \
+ 	cflush.cc \
+ 
+diff --git a/fesvr/elfloader.cc b/fesvr/elfloader.cc
+index 5cab0508..77359149 100644
+--- a/fesvr/elfloader.cc
++++ b/fesvr/elfloader.cc
+@@ -51,7 +51,6 @@ std::map<std::string, uint64_t> load_elf(const char* fn, memif_t* memif, reg_t*
+   }
+ 
+   std::vector<uint8_t> zeros;
+-  std::map<std::string, uint64_t> symbols;
+ 
+ #define LOAD_ELF(ehdr_t, phdr_t, shdr_t, sym_t, bswap)                         \
+   do {                                                                         \

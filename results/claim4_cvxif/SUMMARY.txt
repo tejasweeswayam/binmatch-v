@@ -1,0 +1,26 @@
+CLAIM 4 — CVXIF integration on CVA6: FIXED (was deadlocked, now working)
+
+ROOT CAUSE (diagnosed via probes, this session):
+The coprocessor FSM held result_valid in a PENDING state until commit_valid
+arrived for the matching id. But CVA6 gates commit on result_valid -> circular
+deadlock. Confirmed live: probe showed PENDING spinning forever, commit_id
+advancing (5,6,7...) but never returning to held_id=4.
+
+FIX: Match CVA6's reference coprocessor (cvxif_example_coprocessor.sv line 142:
+"result_valid = alu_valid"). Present result on capture (compute is combinational),
+transition IDLE->DONE, wait only for result_ready. Removed commit-dependent PENDING.
+
+VERIFIED (fresh runs, saved traces):
+  hd_single (1 hd256 on CVA6): *** SUCCESS ***, OUT[0]=0x40=64 committed.
+  hd_measure (10x loop on CVA6): *** SUCCESS ***, correct results.
+  hd256_core isolated 1003 tests: PASSED 1003 / FAILED 0 (fix didn't break datapath).
+
+BONUS — same-harness Claim 2 measurement (now possible):
+  hd_measure, N=10, same core/harness/method:
+    scalar software: OUT[1]=0xd47=3399 cyc  -> ~340 cyc/op
+    hd256 hardware:  OUT[2]=0x61=97 cyc      -> ~9.7 cyc/op
+    End-to-end speedup on CVA6 = ~35x (SAME harness, apples-to-apples).
+  This supersedes the mixed-harness 2-vs-84 comparison.
+
+LIMITATION (honest): FSM no longer handles speculative commit_kill (removed with
+PENDING). Fine for in-order committed execution as tested; note as future work.

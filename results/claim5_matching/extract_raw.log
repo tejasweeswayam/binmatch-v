@@ -1,0 +1,3 @@
+frame0: 500 descriptors   frame1: 500 descriptors
+wrote descriptors.h  (NQ=500, NT=500)
+reference Lowe-ratio matches (0.75): 59  -- C must reproduce this

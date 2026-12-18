@@ -1,0 +1,20 @@
+CLAIM 3 (CLEANED RTL) — Area, Yosys 0.33 generic gates
+Re-synthesized after removing dead code (held_* registers, unused PENDING
+state, debug $display). Datapath re-verified: 1003/1003 pass; hd256 on CVA6
+still SUCCESS. This is the authoritative area for the shipped RTL.
+
+Top module cvxif_hd256_coprocessor (flattened): 1292 cells  (was 1424 pre-cleanup)
+  XOR 496, AND 471, OR 183, MUX 62, NOT 37
+  Flip-flops: 43 total (3 DFFE_PN0P + 15 DFFE_PP + 25 SDFFCE_PP0P)  (was 87)
+  Memory bits: 0 -> 0 BRAM
+  DSP/multipliers: 0
+
+Per-module (useful for the paper's area discussion):
+  hd256_core:   499 cells (combinational popcount tree; XOR 241, AND 193, OR 65; 0 flops)
+  hd_knn_core:  696 cells (tree + combinational top-2 comparator)
+  wrapper/FSM:  adds the 43 flops + decode/mux logic
+
+CHANGE FROM PRE-CLEANUP: -132 cells, -44 flip-flops. The removed flops were
+held_result(64b)+held_rd(5b)+held_id(3b)+held_we(1b) — dead registers never
+read (outputs are registered directly from result_* in the capture cycle).
+Cite 1292 as the honest area of the cleaned, test-passing design.

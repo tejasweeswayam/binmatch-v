@@ -1,0 +1,23 @@
+CLAIM 2 — Per-operation latency
+Regenerated on current test-passing RTL. TWO measurement harnesses (see honesty note).
+
+HARDWARE (Verilator, coprocessor datapath in isolation):
+  testbench/hd256_latency_tb.cpp on cvxif_hd256_coprocessor
+  hd256 issue->result latency = 2 cycles   (result_data_o = 64, correct)
+
+SOFTWARE (CVA6 mcycle, Variane_testharness, single call, RVFI trace):
+  riscv_tests/sw_meas.c
+  csrr overhead        = 2 cycles   (OUT[0])
+  naive Hamming (loop) = 309 cycles raw -> 307 net of overhead   (OUT[1], result 64)
+  SWAR popcount        = 86 cycles raw  -> 84 net of overhead     (OUT[2], result 64)
+
+Defensible comparison (per-op latency):
+  SWAR software 84 cycles  vs  coprocessor datapath 2 cycles  = 42x
+  (naive 307 vs 2 = 154x, but SWAR is the fair software baseline; lead with 42x)
+
+HONESTY NOTE: hardware (2 cyc) is isolated coprocessor latency (Verilator);
+software (84/307) is full-pipeline mcycle on CVA6. Different harnesses.
+The same-harness CVA6 comparison (hd_measure.c looping hd256) does NOT complete:
+it hits the CVXIF loop-integration watchdog limit documented under Claim 4.
+Report as per-op latency comparison across harnesses, NOT a cycle-accurate
+throughput ratio.

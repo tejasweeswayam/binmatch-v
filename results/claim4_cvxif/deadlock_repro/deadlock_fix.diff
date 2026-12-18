@@ -1,0 +1,56 @@
+54c54
+<   assign issue_ready_o       = 1'b1;  // PRE-FIX: always ready (broken)
+---
+>   assign issue_ready_o       = (state == IDLE);
+84,86c84,85
+<     IDLE    = 2'b00,
+<     PENDING = 2'b01,
+<     DONE    = 2'b10
+---
+>     IDLE = 2'b00,
+>     DONE = 2'b01
+91,95d89
+<   logic [XLEN-1:0]     held_result;
+<   logic [4:0]          held_rd;
+<   logic [ID_WIDTH-1:0] held_id;
+<   logic                held_we;
+< 
+101,104d94
+<       held_result    <= '0;
+<       held_rd        <= '0;
+<       held_id        <= '0;
+<       held_we        <= 1'b0;
+112,126c102,103
+<             $display("[COPRO] IDLE   t=%0t accept=%b is256=%b rid=%0d", $time, issue_accept_o, is_hd256, register_id_i);
+<             held_id <= register_id_i;
+<             held_rd <= issue_instr_i[11:7];
+<             held_we <= 1'b1;
+<             if(is_hd256) held_result <= {{(XLEN-7){1'b0}}, hd256_dist};
+<             else         held_result <= {{(XLEN-32){1'b0}}, knn_state_out};
+<             state <= PENDING;
+<           end
+<         end
+< 
+<         PENDING: begin
+<           $display("[COPRO] PENDING t=%0t held_id=%0d commit_valid=%b commit_id=%0d kill=%b", $time, held_id, commit_valid_i, commit_id_i, commit_kill_i);
+<           if(commit_valid_i && commit_id_i == held_id) begin
+<             if(commit_kill_i) begin
+<               state <= IDLE;
+---
+>             if(is_hd256) begin
+>               result_data_o <= {{(XLEN-7){1'b0}}, hd256_dist};
+128,133c105
+<               result_data_o  <= held_result;
+<               result_rd_o    <= held_rd;
+<               result_id_o    <= held_id;
+<               result_we_o    <= held_we;
+<               result_valid_o <= 1'b1;
+<               state          <= DONE;
+---
+>               result_data_o <= {{(XLEN-32){1'b0}}, knn_state_out};
+134a107,111
+>             result_id_o    <= register_id_i;
+>             result_rd_o    <= issue_instr_i[11:7];
+>             result_we_o    <= 1'b1;
+>             result_valid_o <= 1'b1;
+>             state          <= DONE;

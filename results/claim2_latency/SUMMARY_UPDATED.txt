@@ -1,0 +1,21 @@
+CLAIM 2 — Per-operation latency (FINAL: same-harness, end-to-end on CVA6)
+Enabled by the Claim 4 fix (hd256 now runs on CVA6).
+
+hd_measure, N=1000, same core / harness / method (mcycle, Variane_testharness):
+  overhead (csrr)  = 2 cycles         (OUT[0])
+  scalar software  = 340,104 cyc/1000 = 340.1 cyc/op   (OUT[1])
+  hd256 hardware   =   8,021 cyc/1000 =   8.0 cyc/op    (OUT[2])
+  results OUT[4]=OUT[5]=0x40=64  (correct)
+
+  END-TO-END SPEEDUP ON CVA6 = 340.1 / 8.0 = ~42x
+
+Stability check: N=10 gave 340 / 9.7 (35x); N=1000 gives 340 / 8.0 (42x).
+Scalar is stable at 340; hd256 settles to 8.0 once loop startup is amortized.
+CITE THE N=1000 FIGURE (42x) — same-harness, apples-to-apples.
+
+Supporting detail (separate, if useful): coprocessor datapath latency in
+isolation = 2 cycles (Verilator, hd256_latency_tb). The 8.0 cyc/op end-to-end
+figure includes CVXIF offload + writeback overhead on the real core.
+
+
+*** CAVEAT: the ~42x cycle figure used -O1 / non-Zbb software. The honest instruction-level advantage vs Zbb cpop (-O2) is ~1.27x (see claim5_matching_zbb). Re-measure cycles at -O2/cpop before citing. ***

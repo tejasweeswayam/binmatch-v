@@ -1,0 +1,8 @@
+# BinMatch-V area synthesis — full coprocessor as one hierarchy
+read_verilog -sv hd256_instr_pkg.sv
+read_verilog -sv hd256_core.sv
+read_verilog -sv hd_knn_core.sv
+read_verilog -sv cvxif_hd256_coprocessor.sv
+hierarchy -top cvxif_hd256_coprocessor
+synth -top cvxif_hd256_coprocessor -flatten
+stat

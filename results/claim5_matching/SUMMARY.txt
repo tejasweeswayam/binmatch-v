@@ -1,0 +1,19 @@
+CLAIM 5 — ORB matching-stage instruction-count reduction (Spike, minstret)
+Regenerated: (see file date). Dataset: TUM RGB-D fr1/desk, frames 1 & 16, nfeatures=500.
+
+Sanity:            hd256(0xFFFF..FF, 0) = 0x40 = 64  [PASS]
+Descriptors:       NQ=500, NT=500 (real ORB, TUM fr1/desk)
+Reference matches: 59 (python brute-force, Lowe ratio 0.75)
+
+               instructions (minstret)      matches
+software        15,768,154 (0x00f09c5a)      59 (0x3b)
+hardware         3,768,636 (0x0039813c)      59 (0x3b)
+
+Instruction-count reduction = 15768154 / 3768636 = 4.185x
+Correctness gate: sw == hw == reference == 59  [PASS]
+
+Reporting note: report the 4.185x instruction-count reduction (Spike, functional)
+SEPARATELY from the per-op 2-vs-84 cycle latency (CVA6). Do NOT multiply them.
+
+
+*** SUPERSEDED: the 4.185x here used -O1 SWAR, no Zbb. See ../claim5_matching_zbb/SUMMARY.txt for the honest -O2/cpop number (1.27x). ***

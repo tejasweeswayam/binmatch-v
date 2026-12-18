@@ -1,0 +1,48 @@
+hd_knn ON CVA6 — FINAL STATUS: DOES NOT WORK (root-caused, this session)
+
+SUPERSEDES: hd_knn_CVA6_VERIFIED.txt (that file's conclusion was WRONG —
+based on a single-call test that could not detect the bug; retained for
+the record of how the error was found, not as a valid result).
+
+WHAT WORKS: a single hd_knn call with sentinel initial state (best=second=0xFFFF)
+returns the correct result (0x0040FFFF), because the bug does not manifest
+when rs3's actual content doesn't matter to the outcome.
+
+WHAT FAILS: sequential/threaded operation (the only real use case). Multi-call
+test (knn_seq3.c / knn_seq4.c) with distinct known distances {50,30,40,60}:
+  expected final state: best=30, second=40 (0x001e0028)
+  hardware got:          best=60, second=0xFFFF (0x003cffff)  -- WRONG
+
+ROOT CAUSE (confirmed via $display probes on the wrapper's capture point):
+  rs3 (register_rs3_i) is delivered as a duplicate of rs1, not the actual
+  third source register. Traced to: CVA6Cfg.NrRgprPorts defaults to 2
+  (copro_alu.sv, cvxif_example_coprocessor.sv, instr_decoder.sv all L~13-15).
+  instr_decoder.sv L68: rs3_ready = (NrRgprPorts==3) ? <real check> : 1'b1
+  -- with NrRgprPorts=2 this trivially returns 1'b1; rs3 is never actually
+  read from the register file for custom instructions.
+  NrRgprPorts is a CORE-LEVEL CVA6 config parameter controlling register-file
+  read ports (issue_read_operands.sv), used for the standard FMA instruction
+  family (MADD/MSUB/NMADD/NMSUB_RS3_R4). It is NOT exposed as a general
+  mechanism for arbitrary custom CVXIF R4-type instructions.
+
+hd256_instr_pkg.sv (coprocessor-side table) IS correct: hd_knn's entry
+correctly requests register_read=3'b111 (rs1+rs2+rs3). The bug is entirely
+on the CVA6 core-configuration side, not the coprocessor.
+
+DECISION: NOT PURSUED FURTHER. Fixing this requires setting NrRgprPorts=3
+and rebuilding the CVA6 core register file (core-level surgery, not a
+CVXIF-interface change), and would still leave the separate chunk-vs-
+descriptor granularity issue unresolved (see hd_knn architecture note).
+Given hd256 already ties Zbb cpop on speed, the effort-to-payoff on fixing
+hd_knn's rs3 delivery is low. Documented as an honest interface-limitation
+finding instead.
+
+PAPER-SAFE CLAIM: "hd_knn's datapath is functionally correct in isolation
+(Verilator, Claim 1) and synthesizes compactly (Claim 3, included in the
+1424-cell total). We attempted to execute its three-operand (R4-type) form
+on CVA6 and found that CVXIF's third-operand delivery in this configuration
+is gated behind a core-level register-file port count (NrRgprPorts) that
+defaults to 2 and is wired only for the standard FMA instruction family;
+extending it to custom instructions requires core-level reconfiguration
+beyond the scope of the standardized coprocessor interface. We report this
+as a documented limitation rather than pursue core modification."
