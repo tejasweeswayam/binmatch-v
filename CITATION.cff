@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use BinMatch-V, please cite this artifact."
+title: "BinMatch-V: A CV-XIF Binary Descriptor-Matching Coprocessor on CVA6"
+authors:
+  - family-names: "Swayam"
+    given-names: "Tejaswee"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+repository-code: "https://github.com/tejasweeswayam/binmatch-v"

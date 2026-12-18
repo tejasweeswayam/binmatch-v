@@ -6,3 +6,7 @@ tum/
 euroc/
 results_backup_*.tgz
 __pycache__/
+
+# editor backups and build artifacts
+*.bak_*
+*.elf
