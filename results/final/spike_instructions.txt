@@ -1,0 +1,3 @@
+SWAR (rv64imafdc_zicsr): 15765709 59 30056 
+CPOP (rv64imafdc_zicsr_zbb): 4765440 59 30056 
+HW (rv64imafdc_zicsr_zbb): 3765440 59 30056 

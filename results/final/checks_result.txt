@@ -1,0 +1,39 @@
+GCC=~/riscv/bin/riscv-none-elf-gcc
+VERILATOR=~/cva6/tools/verilator/bin/verilator
+SPIKE=~/cva6/tools/spike/bin/spike
+CVA6=~/cva6
+Verilator 5.008 2023-03-04 rev v5.008 (mod)
+
+== 1. hd_knn hardware tracker (item 12)
+KNN state_out sequential: 100000 checks, 0 mismatches (new-best 4443, new-second 3819, unchanged 91738)
+KNN exhaustive tracker: 143715 states, 0 mismatches
+PASS
+
+== 2. True SWAR instruction count (items 13, 18)
+cpop instructions in SWAR build: without Zbb 0, with Zbb 8
+without Zbb (instructions matches sum): 
+with Zbb    (instructions matches sum): 
+CHECK
+
+== 3. Old design: is the commit missed? (items 8, 9)
+[COPRO] IDLE t=336 rid=5 issue_ready=1 commit_valid=1 commit_id=5 kill=0
+      1 held_id=5 commit_valid=0 commit_id=6 kill=0
+      1 held_id=5 commit_valid=0 commit_id=7 kill=0
+      5 held_id=5 commit_valid=0 commit_id=0 kill=0
+   7669 held_id=5 commit_valid=0 commit_id=1 kill=0
+PASS (commit seen in issue cycle, then hangs)
+
+== 4. Old design that remembers the commit (items 10, 17)
+result = 0x0000000000000040
+PASS (no hang, result 64)
+
+== 5. hd_knn with a third register read port (item 16)
+hd256 result = 0x0000000000000040
+hd_knn step 1 = 0x000000000032ffff
+hd_knn step 2 = 0x000000000001001e
+hd_knn step 3 = 0x0000000000283fff
+hd_knn step 4 = 0x000000000001001e
+correct final value would be 0x00000000001e0028
+PASS (still wrong, as reported)
+
+ALL CHECKS FINISHED

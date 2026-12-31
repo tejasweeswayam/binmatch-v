@@ -1,0 +1,7 @@
+*.elf
+*.log
+obj_knn/
+run_*/
+trace_*
+result_*.txt
+checks_result.txt
